@@ -157,7 +157,9 @@ data OutObj = OutObj
     -- ^ Accessor for outObj body.
     , outObjTrailers :: TrailersMaker
     -- ^ Accessor for trailers maker.
-    , outObjGiveUp :: STM ()
+    , -- Lazy: GHC 9.12.4 and 9.14.1 may pass a constant object holding 'retry'
+      -- in a strict field unevaluated, which crashes its reader (ghc#27857).
+      outObjGiveUp :: ~(STM ())
     -- ^ Once this succeeds, the library gives up on the object.
     --   'Control.Concurrent.STM.retry' gives up never.
     --
