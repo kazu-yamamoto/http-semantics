@@ -1,5 +1,10 @@
 # ChangeLog for http-semantics
 
+## 0.5.1
+
+* Make outObjGiveUp lazy
+  [#28](https://github.com/kazu-yamamoto/http-semantics/pull/28)
+
 ## 0.5.0
 
 * Let a client give up on a request
