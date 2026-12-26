@@ -49,3 +49,6 @@ library
         network-byte-order >=0.1.10,
         stm,
         utf8-string
+
+    if os(windows)
+        build-depends: network >=4.0
