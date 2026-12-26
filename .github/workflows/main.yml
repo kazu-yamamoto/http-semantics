@@ -1,0 +1,46 @@
+name: Haskell CI
+
+on:
+  push:
+    branches: [ 'main' ]
+  pull_request:
+    branches: [ 'main' ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os:  [ 'ubuntu-latest' ]
+        ghc: [ '9.2', '9.4', '9.6', '9.8', '9.10', '9.12' ]
+        # network 4.0, which Windows needs, takes GHC 9.12.5 or later in 9.12,
+        # or 9.14.2 or later.
+        include:
+          - { os: windows-latest, ghc: '9.12.5' }
+
+    steps:
+    - uses: actions/checkout@v5
+
+    - uses: haskell-actions/setup@v2
+      with:
+        ghc-version: ${{ matrix.ghc }}
+        cabal-version: latest
+
+    - name: Install gold, which GHC 9.2 and 9.4 link with
+      if: ${{ runner.os == 'Linux' }}
+      run: command -v ld.gold || (sudo apt-get update && sudo apt-get install -y binutils-gold)
+
+    - name: Update the Hackage index
+      run: cabal update
+
+    - name: Build
+      run: cabal build all
