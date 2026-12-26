@@ -1,5 +1,10 @@
 # ChangeLog for http-semantics
 
+## 0.5.2
+
+* Require network 4.0 on Windows
+  [#29](https://github.com/kazu-yamamoto/http-semantics/pull/29)
+
 ## 0.5.1
 
 * Make outObjGiveUp lazy

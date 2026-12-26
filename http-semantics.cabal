@@ -1,6 +1,6 @@
 cabal-version:   3.0
 name:            http-semantics
-version:         0.5.1
+version:         0.5.2
 license:         BSD-3-Clause
 license-file:    LICENSE
 maintainer:      Kazu Yamamoto <kazu@iij.ad.jp>
@@ -49,3 +49,6 @@ library
         network-byte-order >=0.1.10,
         stm,
         utf8-string
+
+    if os(windows)
+        build-depends: network >=4.0
